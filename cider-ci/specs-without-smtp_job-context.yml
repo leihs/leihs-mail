@@ -8,7 +8,7 @@ tasks:
           set -euo pipefail
           export LEIHS_MAIL_SMTP_DOMAIN="example.com"
           unset PGPORT; unset PGUSER
-          PGPORT=${PG15PORT} PGUSER=${PG15USER} \
+          PGPORT=${PG18PORT} PGUSER=${PG18USER} \
             ./bin/rspec ./spec/smtp_server_unreachable_spec.rb
         start_when:
           gems are bundled:

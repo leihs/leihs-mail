@@ -11,7 +11,7 @@ scripts:
       cd $LEIHS_MAIL_DIR
       mkdir -p tmp
       unset PGPORT; unset PGUSER
-      PGPORT=${PG15PORT} PGUSER=${PG15USER} \
+      PGPORT=${PG18PORT} PGUSER=${PG18USER} \
         ./bin/run --db-name ${LEIHS_DATABASE_NAME} --pid-file tmp/service.pid
 
   mail-server-is-running:
