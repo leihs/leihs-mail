@@ -5,6 +5,7 @@
    [clojure.string :as str]
    [clojure.tools.cli :as cli]
    [clojure.tools.logging :as logging]
+   [leihs.core.cli :refer [mask-secrets]]
    [leihs.core.db :as db]
    [leihs.core.shutdown :as shutdown]
    [leihs.core.status :as status]
@@ -16,7 +17,7 @@
 (defn run [options]
   (catcher/snatch
    {:return-fn (shutdown/run-return-fn options)}
-   (logging/info "Invoking run with options: " options)
+   (logging/info "Invoking run with options: " (mask-secrets options))
    (shutdown/init options)
    (let [status (status/init)]
      (db/init options (:health-check-registry status)))
@@ -52,5 +53,5 @@
         (cli/parse-opts args cli-options :in-order true)
         options (merge gopts options)]
     (cond
-      (:help options) (println (main-usage summary {:args args :options options}))
+      (:help options) (println (main-usage summary {:args args :options (mask-secrets options)}))
       :else (run options))))
