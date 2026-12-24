@@ -1,5 +1,5 @@
 require "spec_helper"
-require "shared_spec"
+require "shared"
 
 describe "Sending of emails fails" do
   before :each do

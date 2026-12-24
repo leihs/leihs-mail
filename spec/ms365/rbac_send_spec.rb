@@ -1,5 +1,5 @@
 require "spec_helper"
-require "shared_spec"
+require "shared"
 
 RSpec.describe "MS365 RBAC email sending", type: :request do
   before :each do
